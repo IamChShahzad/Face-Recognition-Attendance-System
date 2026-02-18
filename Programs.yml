@@ -1,0 +1,48 @@
+Programs
+  id - name - status
+   1 - BSCS - 1
+   2 - BSSE - 1
+   3 - BSIT - 1
+
+Programs
+id  primary key AUTOINCREAMENT
+name unique key
+status by defaul 1
+0 none
+
+WHERE status = 1
+
+subjects
+id
+programid
+name
+status
+
+    id - pid - name - status
+    1 - 1  - Math - 1
+    2 - 1 -  SST - 0
+    3 - 1 - GD - 1
+    4 - 2 - GD - 1
+    5 - 3 - GD - 1
+
+
+students 
+id
+pid
+name
+rollno
+picture
+status 
+
+   1 - 1 - saleem  - 010 - picture blob
+   2 -  2 - ali   - 011 - picture blob
+
+
+attendance
+id
+sid
+pid
+sid 
+date
+time
+status

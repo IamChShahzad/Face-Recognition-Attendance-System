@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance System</title>
+</head>
+<body>
+    <h1>Attendance System</h1>
+    <form method="POST" action="/mark_attendance">
+        <label for="sub">Subject Id</label>
+        <input type="text" id="sub_id" name="sub_id" required><br><br>
+        <button type="submit">Mark Attendance</button>
+    </form>
+
+    <h1>Check Attendance</h1>
+    <form action="/check_attendance" method="post">
+        <label for="st_id">Student Id Number:</label><br>
+        <input type="text" id="st_id" name="st_id" required><br><br>
+
+        <input type="submit" value="Check">
+    </form>
+
+
+
+    <h1>Add Student</h1>
+    <form action="/add_student" method="post" enctype="multipart/form-data">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="roll_no">Roll Number:</label><br>
+        <input type="text" id="roll_no" name="roll_no" required><br><br>
+
+        <label for="program_id">Program ID:</label><br>
+        <input type="text" id="program_id" name="program_id" required><br><br>
+
+        <label for="status">Status:</label><br>
+        <input type="checkbox" id="status" name="status" value="true"><br><br>
+
+        <label for="picture">Picture:</label><br>
+        <input type="file" id="picture" name="picture" required><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+
+    <h1>Remove Student</h1>
+    <form action="/remove_student" method="post">
+        <label for="student_id">Student ID:</label><br>
+        <input type="text" id="student_id" name="student_id" required><br><br>
+
+        <input type="submit" value="Remove">
+    </form>
+
+   
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Result</title>
+</head>
+<body>
+    <h1>Attendance Result</h1>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        {% for attendance in attendance_data %}
+        <tr>
+            <td>{{ attendance['date'] }}</td>
+            <td>{{ attendance['time'] }}</td>
+            <td>{{ attendance['status'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

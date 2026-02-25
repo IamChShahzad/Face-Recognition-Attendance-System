@@ -67,12 +67,16 @@ The system follows a classic **Client-Server Architecture**:
 │   ├── schema.py          # DB schema & initialization
 │   ├── sql.py             # SQL utility functions
 │   ├── config.py          # Configuration
-│   └── main_database.db   # SQLite database
+│   ├── main_database.db   # SQLite database
+│   ├── templates/         # HTML templates (Flask)
+│   ├── Programs.yml       # Program configuration
+│   └── SubjectAssign.txt  # Subject assignments
 ├── frontend/              # React Application
 │   ├── src/               # React source code
 │   └── package.json       # Frontend dependencies
 ├── README.md              # Project documentation
-└── LICENSE                # Project license
+├── LICENSE                # Project license
+└── .gitignore             # Git exclusions
 ```
 
 ---
@@ -82,7 +86,8 @@ The system follows a classic **Client-Server Architecture**:
 ### Prerequisites
 - Python 3.8+
 - Node.js & npm
-- C++ Compiler (Required for dlib)
+- C++ Compiler (Required for `dlib`)
+- CMake (Required for building `dlib`)
 
 ### Backend Setup
 1. Navigate to the backend directory:
@@ -96,7 +101,7 @@ The system follows a classic **Client-Server Architecture**:
    ```
 3. Install dependencies:
    ```bash
-   pip install flask flask-cors flask-sqlalchemy flask-session face_recognition opencv-python numpy dlib
+   pip install flask flask-cors flask-sqlalchemy flask-session bcrypt face_recognition opencv-python numpy dlib
    ```
 4. Initialize the database:
    ```bash

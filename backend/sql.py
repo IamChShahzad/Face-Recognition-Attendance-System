@@ -1,5 +1,6 @@
 import sqlite3
 from PIL import Image
+import os
 
 # conn = sqlite3.connect('Students_Data.db')
 # cursor = conn.cursor()
@@ -7,7 +8,8 @@ from PIL import Image
 
 def retrieve_all_data():
     # Connect to the database
-    conn = sqlite3.connect('main_database.db')
+    db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     print("Database Connected")
 
@@ -22,7 +24,8 @@ def retrieve_all_data():
     # Return the fetched data
     return data
 def add_students(id,pid,name,roll_no,pic,status):
-    conn = sqlite3.connect('main_database.db')
+    db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     print("Database Connected")
 

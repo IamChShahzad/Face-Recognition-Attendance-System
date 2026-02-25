@@ -1,8 +1,10 @@
 import sqlite3
 import bcrypt
+import os
 
 
-conn=sqlite3.connect('main_database.db')
+db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+conn=sqlite3.connect(db_path)
 cursor = conn.cursor()
 
 def check_password(hashed, password):
@@ -81,7 +83,8 @@ def hash_password(password):
 
 def add_admin(username, password):
     hashed_password = hash_password(password)
-    conn = sqlite3.connect('main_database.db')
+    db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cursor.execute('''INSERT INTO Admins (username, password)
                       VALUES (?, ?)''', (username, hashed_password))
@@ -93,7 +96,8 @@ def add_admin(username, password):
 
 # def add_teacher(username, password, name):
 #     hashed_password = hash_password(password)
-#     conn = sqlite3.connect('main_database.db')
+#     db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+#     conn = sqlite3.connect(db_path)
 #     cursor = conn.cursor()
 #     cursor.execute('''INSERT INTO Teachers (username, password, name, status)
 #                       VALUES (?, ?, ?, ?)''', (username, hashed_password, name, True))

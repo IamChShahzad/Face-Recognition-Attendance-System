@@ -61,16 +61,18 @@ The system follows a classic **Client-Server Architecture**:
 ## 📂 Project Structure
 ```bash
 .
-├── app.py                 # Main Flask application (Routes & API)
-├── attendance.py          # Biometric logic (Face matching & DB logging)
-├── schema.py              # Database schema & initialization logic
-├── sql.py                 # SQL utility functions for CRUD operations
-├── config.py              # Backend environment configuration
-├── main_database.db       # SQLite database file
-├── attendance_system/     # Frontend (React Application)
-│   ├── src/               # React components and business logic
+├── backend/               # Flask server and logic
+│   ├── app.py             # Main Flask application
+│   ├── attendance.py      # Face recognition logic
+│   ├── schema.py          # DB schema & initialization
+│   ├── sql.py             # SQL utility functions
+│   ├── config.py          # Configuration
+│   └── main_database.db   # SQLite database
+├── frontend/              # React Application
+│   ├── src/               # React source code
 │   └── package.json       # Frontend dependencies
-└── README.md              # Project documentation
+├── README.md              # Project documentation
+└── LICENSE                # Project license
 ```
 
 ---
@@ -83,7 +85,10 @@ The system follows a classic **Client-Server Architecture**:
 - C++ Compiler (Required for dlib)
 
 ### Backend Setup
-1. Clone the repository and navigate to the root directory.
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
 2. Create a virtual environment:
    ```bash
    python -m venv venv
@@ -105,7 +110,7 @@ The system follows a classic **Client-Server Architecture**:
 ### Frontend Setup
 1. Navigate to the frontend directory:
    ```bash
-   cd attendance_system
+   cd frontend
    ```
 2. Install dependencies:
    ```bash

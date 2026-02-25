@@ -1,27 +1,27 @@
 # Python
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
-.env
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/venv/
+backend/.env
 
 # Database and Sessions
-main_database.db
-flask_session/
+backend/main_database.db
+backend/flask_session/
 
 # Reports
-*.csv
+backend/*.csv
 
 # Node.js
-attendance_system/node_modules/
-attendance_system/build/
-attendance_system/.env.local
-attendance_system/.env.development.local
-attendance_system/.env.test.local
-attendance_system/.env.production.local
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
 
 # Project Specific
-development_guide.md
+backend/development_guide.md

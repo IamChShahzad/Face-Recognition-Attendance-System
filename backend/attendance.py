@@ -4,6 +4,7 @@ import cv2
 import io
 import sqlite3
 from datetime import datetime
+import os
 
 # Connect to SQLite database
 # conn = sqlite3.connect('main_database.db')
@@ -20,7 +21,8 @@ def find_Encodings(images):
 
 # Function to mark attendance in the database
 def mark_Attendance(pid,name,sub_id ,roll_no, status):
-    conn = sqlite3.connect('main_database.db')
+    db_path = os.path.join(os.path.dirname(__file__), 'main_database.db')
+    conn = sqlite3.connect(db_path)
     c = conn.cursor()
     try:
         # c.execute("""SELECT S""")

@@ -1,66 +1,105 @@
-# Face Recognition Attendance System - Development Guide
+# Development Guide: Face Recognition Attendance System
 
-This guide provides an overview of the project structure, core components, and development workflows for the Face Recognition Attendance System (v1.2).
+This document provides an overview of the project structure, components, and development workflow for the Face Recognition Attendance System (v1.2).
 
 ## Project Overview
-The Face Recognition Attendance System is a Flask-based web application that uses OpenCV and `face_recognition` libraries to automate attendance marking. It supports multiple roles (Admin, Teacher, Student) and manages programs, subjects, and student data using an SQLite database.
+
+The Face Recognition Attendance System is a full-stack application that uses biometric (face) recognition to automate attendance tracking. It features a React-based frontend for user interaction (Admins, Teachers, and Students) and a Flask-based backend for processing face recognition logic and managing the database.
 
 ## Project Structure
 
-```text
+```bash
 .
-├── app.py                  # Main Flask application (routes, user management)
-├── attendance.py           # Face recognition engine and attendance logic
-├── config.py               # Configuration settings (Flask session, secret keys)
-├── schema.py               # Database schema definitions and initialization
-├── sql.py                  # SQL utility functions for student management
-├── Programs.yml            # Auxiliary data/notes on programs and subjects
-├── attendance_report.csv   # Generated attendance report
-├── attendance_sheet.csv    # Temporary attendance data
-├── main_database.db        # SQLite database file
-├── templates/              # HTML templates for the web interface
-│   ├── index.html          # Main login/dashboard page
-│   └── attendance_result.html # Result page for attendance marking
-└── flask_session/          # Directory for server-side session storage
+├── app.py                 # Main Flask application (Routes & API)
+├── attendance.py          # Face recognition logic using OpenCV and dlib
+├── schema.py              # Database schema and initialization script
+├── sql.py                 # SQL utilities and CRUD operations
+├── config.py              # Backend configuration
+├── main_database.db       # SQLite database file
+├── templates/             # HTML templates for the Flask app
+├── attendance_system/     # Frontend (React Application)
+│   ├── src/               # React source code
+│   │   ├── App.js         # Main React entry point
+│   │   ├── components/    # Reusable React components
+│   │   │   ├── Admin_dashboard.js
+│   │   │   ├── Teacher_dashboard.js
+│   │   │   ├── StudentDashboard.js
+│   │   │   ├── Login.js
+│   │   │   ├── mark_attendance.js
+│   │   │   └── ... (CRUD components)
+│   └── package.json       # Frontend dependencies and scripts
+└── README.md              # Project summary
 ```
 
-## Core Components
+---
 
-### 1. Flask Application ([app.py](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/app.py))
-- **Routing**: Handles login, logout, adding/removing teachers/students/programs, and initiating attendance marking.
-- **Authentication**: Uses `bcrypt` for password hashing and verification across Admin, Teacher, and Student roles.
-- **Session Management**: Uses `flask_session` with filesystem storage for persistent sessions.
+## Backend (Flask)
 
-### 2. Face Recognition Engine ([attendance.py](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/attendance.py))
-- **Face Encoding**: Converts student images into 128-dimensional encodings using `face_recognition`.
-- **Live Recognition**: Captures video from the webcam, detects faces, and compares them against known encodings.
-- **Attendance Marking**: Automatically inserts records into the `Attendance` table when a match is found, preventing duplicate entries for the same day/subject.
+The backend handles API requests, user authentication, and the core face recognition logic.
 
-### 3. Database Schema ([schema.py](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/schema.py))
-The system uses SQLite with the following key tables:
-- `Admins`: Login credentials for administrators.
-- `Teachers`: Information and credentials for teachers.
-- `Students`: Student profiles, including `roll_no` and binary `pic` (blob) for face recognition.
-- `Programs` & `Subjects`: Academic structure.
-- `Teacher_Subjects`: Mapping of teachers to their assigned subjects.
-- `Attendance`: Logs of student presence with timestamp and status.
+### Key Files
+- **[`app.py`](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/app.py)**: The central hub of the backend. It defines API endpoints for:
+    - Authentication (`/login`, `/logout`, `/session`)
+    - Role-based actions (Admin, Teacher, Student)
+    - Resource management (Add/Remove students, teachers, programs, subjects)
+    - Attendance marking trigger (`/mark_attendance`)
+- **[`attendance.py`](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/attendance.py)**: Contains the `face_attendance(sub_id)` function, which:
+    1. Loads student face encodings from the database.
+    2. Initializes the webcam.
+    3. Performs real-time face matching.
+    4. Calls `mark_Attendance()` to log the data in SQLite.
+- **[`schema.py`](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/schema.py)**: Defines the SQLite database structure, including tables for `Admins`, `Teachers`, `Students`, `Programs`, `Subjects`, and `Attendance`.
 
-## Common Workflows
+---
 
-### Marking Attendance
-1. A teacher or admin initiates `/mark_attendance` via the UI.
-2. The `face_attendance(sub_id)` function starts the webcam.
-3. Upon face detection and name match, `mark_Attendance()` is called to update the database.
+## Frontend (React)
 
-### Adding a Student
-1. Send a POST request to `/add_student` with student details and a clear portrait image.
-2. The image is stored as a BLOB in the `Students` table.
-3. The recognition engine will automatically pick up the new student during the next attendance session.
+The frontend is a single-page application (SPA) built with React. It provides distinct dashboards for different user roles.
 
-## Dependencies
-- `flask`, `flask-sqlalchemy`, `flask-session`, `flask-cors`
-- `opencv-python` (cv2)
-- `face-recognition`
-- `numpy`
-- `bcrypt`
-- `sqlite3`
+### Key Features
+- **[`App.js`](file:///home/shahzad/Desktop/Previous%20Data/Projects/Python%20Projects/Face%20Recognition%20Attendance%20Systems/v1.2/v1.2/attendance_system/src/App.js)**: Manages authentication state and role-based routing.
+- **Components**:
+    - **`Admin_dashboard.js`**: Controls for managing teachers, students, programs, and subjects.
+    - **`Teacher_dashboard.js`**: Interface for selecting subjects and initiating attendance marking.
+    - **`StudentDashboard.js`**: View for students to check their attendance records.
+    - **`mark_attendance.js`**: Trigger for the backend face recognition process.
+
+---
+
+## Database Schema
+
+The system uses SQLite (`main_database.db`). The primary tables are:
+
+| Table | Description |
+| :--- | :--- |
+| `Admins` | Stores admin credentials (hashed). |
+| `Teachers` | Stores teacher profiles and login data. |
+| `Students` | Stores student info, including name, roll no, and BLOB image data for recognition. |
+| `Programs` | Categorizes students into academic programs. |
+| `Subjects` | Defines courses associated with programs. |
+| `Attendance` | Logs `st_id`, `sub_id`, `date`, `time`, and `status`. |
+
+---
+
+## Setup and Development
+
+### Backend
+1. Ensure Python 3.x is installed.
+2. Install dependencies (e.g., `flask`, `flask-cors`, `face_recognition`, `opencv-python`, `numpy`).
+3. Run the server:
+   ```bash
+   python app.py
+   ```
+   The backend will start at `http://localhost:5000`.
+
+### Frontend
+1. Navigate to the `attendance_system` directory.
+2. Install Node.js dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm start
+   ```
+   The frontend will be available at `http://localhost:3000`.

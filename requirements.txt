@@ -1,9 +1,9 @@
-# Face Recognition Attendance System - Python dependencies
+# Face Recognition Attendance System - Python Dependencies
 # Python: 3.8+
 #
-# System prerequisites (especially for dlib/face_recognition):
+# System prerequisites (especially for dlib and face-recognition):
 # - CMake
-# - C++ build tools (gcc/g++, build-essential)
+# - C++ build tools (gcc/g++ or build-essential)
 # - Python development headers
 
 Flask>=3.0,<4.0
